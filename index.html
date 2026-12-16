@@ -256,23 +256,4 @@
     <!-- End of bodyEnd -->
 
 
-<!-- contact-reload:start -->
-<script>
-(function(){
-  document.addEventListener('click',function(e){
-    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey){return;}
-    var a=e.target&&e.target.closest?e.target.closest('a'):null;
-    if(!a||!a.getAttribute('href')){return;}
-    var u,p;
-    try{u=new URL(a.href,location.href);p=decodeURIComponent(u.pathname).replace(/\\/g,'/');}catch(x){return;}
-    if(u.host!==location.host&&!/framer\.website$/.test(u.host)){return;}
-    if(!/\/contact\/?$/.test(p)){return;}
-    if(/\/contact\/?$/.test(location.pathname)){return;}
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    location.href='/portfolio/contact/';
-  },true);
-})();
-</script>
-<!-- contact-reload:end -->
 </body></html>
