@@ -1,4 +1,34 @@
 <!DOCTYPE html><html lang="en" data-redirect-timezone="1" class="lenis lenis-autoToggle"><head>
+<!-- site-nav:start -->
+<script>
+(function(){
+  var BASE='/portfolio';
+  var orig=history.pushState;
+  function clean(p){
+    try{p=decodeURIComponent(p);}catch(e){}
+    p=p.replace(/\\/g,'/').replace(/\/+/g,'/');
+    if(p.indexOf(BASE+'/')===0||p===BASE){p=p.slice(BASE.length);}
+    p=p.replace(/^\/assets(?=\/)/,'');
+    return BASE+p.replace(/\/+$/,'')+'/';
+  }
+  history.pushState=function(state,title,url){
+    if(url!=null){
+      try{
+        var u=new URL(String(url),location.href);
+        if(u.origin===location.origin){
+          var target=clean(u.pathname);
+          var here=location.pathname.replace(/\/+$/,'')+'/';
+          if(target!==here){location.href=target+u.search+u.hash;return;}
+          return orig.call(history,state,title,target+u.search+u.hash);
+        }
+      }catch(e){}
+    }
+    return orig.apply(history,arguments);
+  };
+})();
+</script>
+<!-- site-nav:end -->
+
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
 	<meta name="generator" content="Framer f75e734">
@@ -252,23 +282,4 @@
     <!-- End of bodyEnd -->
 
 
-<!-- contact-reload:start -->
-<script>
-(function(){
-  document.addEventListener('click',function(e){
-    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey){return;}
-    var a=e.target&&e.target.closest?e.target.closest('a'):null;
-    if(!a||!a.getAttribute('href')){return;}
-    var u,p;
-    try{u=new URL(a.href,location.href);p=decodeURIComponent(u.pathname).replace(/\\/g,'/');}catch(x){return;}
-    if(u.host!==location.host&&!/framer\.website$/.test(u.host)){return;}
-    if(!/\/contact\/?$/.test(p)){return;}
-    if(/\/contact\/?$/.test(location.pathname)){return;}
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    location.href='/portfolio/contact/';
-  },true);
-})();
-</script>
-<!-- contact-reload:end -->
 </body></html>
